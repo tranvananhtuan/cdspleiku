@@ -127,8 +127,8 @@
     <!-- Main Content Area -->
     <main class="flex-1 w-full px-4 md:px-6 py-4 md:py-6 mx-auto flex flex-col lg:flex-row gap-6">
         
-        <!-- Cột Trái: Bộ lọc & Danh sách Nhiệm vụ -->
-        <div class="w-full lg:w-2/3 flex flex-col gap-6">
+        <!-- Cột Trái: Bộ lọc & Danh sách Nhiệm vụ (Đặt order-2 trên mobile, lg:order-1 trên desktop) -->
+        <div class="w-full lg:w-2/3 flex flex-col gap-6 order-2 lg:order-1">
             
             <!-- Bộ lọc: Grid thông minh trên mobile/tablet, Flex trên màn hình máy tính lớn -->
             <div class="glass rounded-2xl p-2 md:p-3 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2 z-10" id="filter-container">
@@ -154,8 +154,8 @@
             </div>
         </div>
 
-        <!-- Cột Phải: Biểu đồ (Sticky cố định khi cuộn) -->
-        <div class="w-full lg:w-1/3 flex flex-col gap-6 lg:sticky lg:top-6 lg:h-max pb-6">
+        <!-- Cột Phải: Biểu đồ (Đặt order-1 trên mobile để xuất hiện trước, lg:order-2 trên desktop) -->
+        <div class="w-full lg:w-1/3 flex flex-col gap-6 lg:sticky lg:top-6 lg:h-max pb-6 order-1 lg:order-2">
             
             <!-- Widget: Tỷ trọng Trụ cột -->
             <div class="glass rounded-2xl p-6 relative overflow-hidden">
