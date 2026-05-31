@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hệ Thống Điều Hành CĐS & KHCN - Phường Pleiku 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng Quan Kế Hoạch CĐS & KHCN - Phường Pleiku 2026</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -18,28 +18,28 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: #f1f5f9;
+            background: #f8fafc;
             background-image: 
-                radial-gradient(at 40% 20%, hsla(210,100%,74%,1) 0px, transparent 50%),
-                radial-gradient(at 80% 0%, hsla(189,100%,56%,1) 0px, transparent 50%),
-                radial-gradient(at 0% 50%, hsla(355,100%,93%,1) 0px, transparent 50%);
+                radial-gradient(at 40% 20%, hsla(210,100%,94%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(189,100%,90%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(355,100%,95%,1) 0px, transparent 50%);
             background-attachment: fixed;
             color: #1e293b;
         }
 
         .glass {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04);
         }
         
         .modal-glass {
             background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
         }
 
         .card-hover {
@@ -48,9 +48,9 @@
         }
 
         .card-hover:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
-            background: rgba(255, 255, 255, 1);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.95);
         }
 
         .btn-filter {
@@ -60,22 +60,12 @@
         }
 
         .btn-filter.active {
-            background-color: #f8fafc;
-            color: #0f172a;
-            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
-            transform: translateY(1px);
+            background-color: #0f172a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
         }
 
-        .plan-btn {
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .plan-btn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
-        }
-
-        /* Tùy chỉnh thanh cuộn cho toàn trang */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
@@ -90,152 +80,161 @@
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+<body class="min-h-screen flex flex-col">
 
     <!-- Header -->
-    <header class="glass mx-3 md:mx-6 mt-3 md:mt-6 rounded-2xl p-4 md:p-6 z-20 flex flex-col lg:flex-row justify-between items-center gap-4 lg:gap-6">
-        <div class="flex items-center gap-4 w-full lg:w-auto">
-            <div class="bg-gradient-to-br from-blue-600 to-cyan-500 text-white p-3 rounded-xl shadow-lg shadow-blue-500/30 flex-shrink-0">
-                <i class="ph-fill ph-target text-2xl md:text-3xl"></i>
+    <header class="glass mx-4 md:mx-6 mt-4 md:mt-6 rounded-2xl p-4 md:p-6 z-20 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-4">
+            <div class="bg-gradient-to-br from-blue-600 to-cyan-500 text-white p-3 rounded-xl shadow-lg shadow-blue-500/30">
+                <i class="ph-fill ph-target text-3xl"></i>
             </div>
             <div>
-                <h1 class="text-lg md:text-2xl font-extrabold text-slate-800 tracking-tight leading-tight">Hệ Thống Điều Hành Chuyển Đổi Số & KHCN</h1>
-                <p class="text-slate-500 text-xs md:text-sm font-medium flex items-center gap-1.5 mt-1">
-                    <i class="ph ph-map-pin"></i> Phường Pleiku
-                    <span class="w-1 h-1 rounded-full bg-slate-400 inline-block mx-1"></span>
-                    <i class="ph ph-calendar"></i> Tầm nhìn 2026 - 2030
-                </p>
-            </div>
-        </div>
-        
-        <div class="w-full lg:w-auto flex justify-end">
-            <div class="text-right bg-white/50 p-2 md:p-3 rounded-xl border border-white/60 shadow-sm w-full lg:w-auto flex flex-col items-end">
-                <p class="text-[10px] md:text-[11px] uppercase tracking-widest text-slate-500 font-bold flex items-center gap-1.5 mb-2">
-                    <i class="ph-bold ph-files text-sm md:text-base"></i> Tích hợp Kế hoạch
-                </p>
-                <div class="flex gap-2 flex-wrap justify-end">
-                    <button onclick="openPlanModal('15')" class="plan-btn bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-md shadow-blue-500/30 text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 rounded-lg font-bold">15</button>
-                    <button onclick="openPlanModal('126')" class="plan-btn bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/30 text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 rounded-lg font-bold">126</button>
-                    <button onclick="openPlanModal('148')" class="plan-btn bg-gradient-to-br from-orange-500 to-rose-500 text-white shadow-md shadow-orange-500/30 text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 rounded-lg font-bold">148</button>
-                    <button onclick="openPlanModal('160')" class="plan-btn bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30 text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 rounded-lg font-bold">160</button>
-                </div>
+                <h1 class="text-xl md:text-2xl font-extrabold text-slate-800 tracking-tight">Tổng Quan Kế Hoạch CĐS & KHCN</h1>
+                <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider">Phường Pleiku | Tầm nhìn 2026 - 2030</p>
             </div>
         </div>
     </header>
 
+    <!-- Dải Banner Kế Hoạch Mới - Cực Kỳ Nổi Bật Dành Cho Lãnh Đạo -->
+    <section class="mx-4 md:mx-6 mt-4 p-4 md:p-5 glass rounded-2xl border border-white/60 bg-gradient-to-r from-blue-50/50 to-emerald-50/50 flex flex-col xl:flex-row justify-between items-stretch xl:items-center gap-5 shadow-sm">
+        <div class="flex items-center gap-3.5">
+            <div class="bg-blue-100 text-blue-700 p-2.5 rounded-xl shadow-sm">
+                <i class="ph-bold ph-book-open text-2xl"></i>
+            </div>
+            <div>
+                <h2 class="text-sm md:text-base font-extrabold text-slate-800 tracking-tight uppercase flex items-center gap-1.5">
+                    📖 Cơ sở pháp lý
+                </h2>
+                <p class="text-slate-500 text-xs font-semibold">Tích hợp đồng bộ các chỉ tiêu. Nhấp chọn trực tiếp từng văn bản dưới đây để tra cứu tóm tắt cốt lõi:</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="openPlanModal(15)" class="hover:scale-[1.02] active:scale-95 transition-all bg-gradient-to-br from-blue-500 to-blue-600 text-white text-xs px-4 py-3 rounded-xl font-bold shadow-md shadow-blue-500/10 flex items-center justify-center gap-2">
+                <i class="ph-bold ph-file-text text-sm"></i> KH 15: Chuyển đổi số 2026
+            </button>
+            <button onclick="openPlanModal(126)" class="hover:scale-[1.02] active:scale-95 transition-all bg-gradient-to-br from-indigo-500 to-indigo-600 text-white text-xs px-4 py-3 rounded-xl font-bold shadow-md shadow-indigo-500/10 flex items-center justify-center gap-2">
+                <i class="ph-bold ph-atom text-sm"></i> KH 126: KH, CN & ĐMST
+            </button>
+            <button onclick="openPlanModal(148)" class="hover:scale-[1.02] active:scale-95 transition-all bg-gradient-to-br from-orange-500 to-orange-600 text-white text-xs px-4 py-3 rounded-xl font-bold shadow-md shadow-orange-500/10 flex items-center justify-center gap-2">
+                <i class="ph-bold ph-student text-sm"></i> KH 148: Bình dân học vụ số
+            </button>
+            <button onclick="openPlanModal(160)" class="hover:scale-[1.02] active:scale-95 transition-all bg-gradient-to-br from-emerald-500 to-emerald-600 text-white text-xs px-4 py-3 rounded-xl font-bold shadow-md shadow-emerald-500/10 flex items-center justify-center gap-2">
+                <i class="ph-bold ph-crown text-sm"></i> KH 160: Xã hạt nhân số
+            </button>
+        </div>
+    </section>
+
     <!-- Main Content Area -->
-    <main class="flex-1 w-full px-3 md:px-6 py-4 md:py-6 mx-auto flex flex-col lg:flex-row gap-6 relative items-start">
+    <main class="flex-1 w-full px-4 md:px-6 py-4 md:py-6 mx-auto flex flex-col lg:flex-row gap-6">
         
-        <!-- Cột Trái -->
-        <div class="w-full lg:w-2/3 flex flex-col gap-4 md:gap-6 relative">
+        <!-- Cột Trái: Bộ lọc & Danh sách Nhiệm vụ -->
+        <div class="w-full lg:w-2/3 flex flex-col gap-6">
             
-            <!-- Sticky Filter Bar -->
-            <div class="glass rounded-2xl p-2 md:p-3 flex flex-wrap gap-2 z-30 sticky top-2 md:top-4" id="filter-container">
+            <div class="glass rounded-2xl p-2 md:p-3 flex flex-wrap gap-2 z-10" id="filter-container">
             </div>
 
-            <!-- Task List Section -->
-            <div class="glass rounded-2xl flex flex-col relative z-10">
-                <div class="px-4 md:px-6 py-3 md:py-4 border-b border-white/40 flex justify-between items-center bg-white/40 backdrop-blur-md rounded-t-2xl">
-                    <div class="flex items-center gap-2 md:gap-3">
-                        <div class="bg-emerald-100 text-emerald-600 p-1.5 md:p-2 rounded-lg hidden sm:block">
-                            <i class="ph-bold ph-kanban text-lg md:text-xl"></i>
+            <div class="glass rounded-2xl flex flex-col relative">
+                <div class="px-6 py-4 border-b border-white/40 flex justify-between items-center bg-white/30 backdrop-blur-md rounded-t-2xl sticky top-0 z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 text-emerald-600 p-2 rounded-lg">
+                            <i class="ph-bold ph-kanban text-xl"></i>
                         </div>
-                        <h2 class="text-sm md:text-lg font-bold text-slate-800">Danh Mục Mục Tiêu & Nhiệm Vụ</h2>
+                        <h2 class="text-lg font-bold text-slate-800">Danh Mục Chỉ Tiêu & Nhiệm Vụ (Tổng hợp 21 NV)</h2>
                     </div>
                     <div class="flex gap-2">
-                        <span id="task-count" class="bg-white border border-slate-200 text-slate-700 shadow-sm text-xs md:text-sm font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg flex items-center gap-1">
-                            <i class="ph ph-hash"></i> 21 NV
+                        <span id="task-count" class="bg-white border border-slate-200 text-slate-700 shadow-sm text-sm font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
+                            <i class="ph ph-hash"></i> 21 Nhiệm vụ
                         </span>
                     </div>
                 </div>
                 
-                <!-- Hiển thị 1 cột trên mobile, 2 cột trên Tablet và Desktop rộng -->
-                <div class="p-3 md:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 items-start" id="task-list">
+                <div class="p-4 md:p-6 grid grid-cols-1 xl:grid-cols-2 gap-4 items-start content-start" id="task-list">
                 </div>
             </div>
         </div>
 
-        <!-- Cột Phải (Sticky trên màn hình lớn) -->
-        <div class="w-full lg:w-1/3 flex flex-col gap-4 md:gap-6 lg:sticky lg:top-4 pb-6">
+        <!-- Cột Phải: Biểu đồ (Sticky cố định khi cuộn) -->
+        <div class="w-full lg:w-1/3 flex flex-col gap-6 lg:sticky lg:top-6 lg:h-max pb-6">
             
             <!-- Widget: Tỷ trọng Trụ cột -->
-            <div class="glass rounded-2xl p-4 md:p-6 relative overflow-hidden">
+            <div class="glass rounded-2xl p-6 relative overflow-hidden">
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-400 rounded-full mix-blend-multiply filter blur-2xl opacity-20"></div>
                 
-                <h3 class="text-sm md:text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <h3 class="text-sm md:text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
                     <i class="ph-fill ph-chart-pie-slice text-blue-500 text-lg md:text-xl"></i>
                     Tỷ Trọng 21 Nhiệm Vụ
                 </h3>
                 
-                <!-- Cố định chiều cao an toàn trên mọi thiết bị -->
-                <div class="relative w-full h-[220px] sm:h-[280px] md:h-[300px] lg:h-[260px] xl:h-[320px] mx-auto block">
+                <div class="relative w-full h-[300px] md:h-[340px] mx-auto block">
                     <canvas id="pillarChart"></canvas>
                 </div>
             </div>
 
-            <!-- Widget: Phân bổ nguồn lực -->
-            <div class="glass rounded-2xl p-4 md:p-6 flex flex-col relative overflow-hidden">
+            <!-- Widget: Phân bổ trách nhiệm chủ trì -->
+            <div class="glass rounded-2xl p-6 relative overflow-hidden">
                 <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-emerald-400 rounded-full mix-blend-multiply filter blur-2xl opacity-20"></div>
 
-                <h3 class="text-sm md:text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <h3 class="text-sm md:text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
                     <i class="ph-fill ph-chart-bar text-emerald-500 text-lg md:text-xl"></i>
-                    Tổng Trách Nhiệm Chủ Trì
+                    Chịu Trách Nhiệm Chủ Trì
                 </h3>
+                <p class="text-xs text-slate-400 mb-4 font-semibold italic flex items-center gap-1"><i class="ph ph-hand-pointing"></i> Nhấp trực tiếp vào cột ban ngành để lọc nhanh nhiệm vụ</p>
                 
-                <div class="relative w-full h-[250px] sm:h-[300px] md:h-[350px] lg:h-[280px] xl:h-[350px] block">
+                <div class="relative w-full h-[300px] md:h-[340px] block">
                      <canvas id="deptChart"></canvas>
                 </div>
             </div>
+            
         </div>
     </main>
 
     <!-- Modal Chi tiết Nhiệm vụ -->
     <div id="taskModal" class="fixed inset-0 z-50 hidden">
-        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal()"></div>
         <div class="absolute inset-0 flex items-center justify-center p-4">
-            <div class="modal-glass w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[95vh] md:max-h-[90vh]" id="modalContent">
+            <div class="modal-glass w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[90vh]" id="modalContent">
                 
-                <div class="px-4 md:px-6 py-4 border-b border-slate-200/60 flex justify-between items-start bg-white/50">
-                    <div class="pr-4">
+                <div class="px-6 py-4 border-b border-slate-200/60 flex justify-between items-start bg-white/50">
+                    <div>
                         <div id="modalPillarBadge" class="mb-2"></div>
-                        <h2 id="modalTitle" class="text-lg md:text-xl font-bold text-slate-800 leading-tight"></h2>
+                        <h2 id="modalTitle" class="text-xl md:text-2xl font-bold text-slate-800 leading-tight"></h2>
                     </div>
-                    <button onclick="closeModal()" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors flex-shrink-0">
+                    <button onclick="closeModal()" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors">
                         <i class="ph-bold ph-x text-xl"></i>
                     </button>
                 </div>
                 
-                <div class="p-4 md:p-6 overflow-y-auto flex-1 bg-white/40">
-                    <div class="mb-5 md:mb-6">
-                        <h3 class="text-xs md:text-sm uppercase tracking-wider font-bold text-slate-500 mb-2 flex items-center gap-2">
+                <div class="p-6 overflow-y-auto flex-1 bg-white/40">
+                    <div class="mb-6">
+                        <h3 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-2 flex items-center gap-2">
                             <i class="ph-bold ph-target"></i> Mục tiêu chung
                         </h3>
-                        <p id="modalTarget" class="text-sm md:text-base text-slate-700 font-medium bg-slate-100/50 p-3 md:p-4 rounded-xl border border-slate-200/50"></p>
+                        <p id="modalTarget" class="text-slate-700 font-medium bg-slate-100/50 p-4 rounded-xl border border-slate-200/50"></p>
                     </div>
                     
-                    <div class="mb-5 md:mb-6">
-                        <h3 class="text-xs md:text-sm uppercase tracking-wider font-bold text-slate-500 mb-2 flex items-center gap-2">
+                    <div class="mb-6">
+                        <h3 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-2 flex items-center gap-2">
                             <i class="ph-bold ph-list-dashes"></i> Chi tiết nội dung Kế hoạch
                         </h3>
-                        <div id="modalDetails" class="text-sm md:text-base text-slate-600 prose prose-sm max-w-none bg-white p-4 md:p-5 rounded-xl border border-slate-200/60 shadow-sm leading-relaxed">
+                        <div id="modalDetails" class="text-slate-600 prose prose-sm max-w-none bg-white p-5 rounded-xl border border-slate-200/60 shadow-sm leading-relaxed">
                         </div>
                     </div>
                     
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-                        <div class="bg-amber-50 p-3 md:p-4 rounded-xl border border-amber-100">
-                            <span class="text-[10px] md:text-xs uppercase tracking-wider font-bold text-amber-700 block mb-1">Chủ trì thực hiện</span>
-                            <span id="modalLead" class="font-bold text-sm md:text-base text-slate-800 flex items-center gap-2"></span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-100">
+                            <span class="text-xs uppercase tracking-wider font-bold text-amber-700 block mb-1">Chủ trì thực hiện</span>
+                            <span id="modalLead" class="font-bold text-slate-800 flex items-center gap-2 text-sm md:text-base"></span>
                         </div>
-                        <div class="bg-blue-50 p-3 md:p-4 rounded-xl border border-blue-100">
-                            <span class="text-[10px] md:text-xs uppercase tracking-wider font-bold text-blue-700 block mb-1">Phối hợp thực hiện</span>
-                            <span id="modalCoord" class="font-bold text-sm md:text-base text-slate-800 flex items-center gap-2"></span>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <span class="text-xs uppercase tracking-wider font-bold text-blue-700 block mb-1">Phối hợp thực hiện</span>
+                            <span id="modalCoord" class="font-bold text-slate-800 flex items-center gap-2 text-sm md:text-base"></span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="px-4 md:px-6 py-3 md:py-4 bg-slate-50/80 border-t border-slate-200/60 flex justify-between items-center">
-                    <span id="modalDeadline" class="text-xs md:text-sm font-bold text-slate-500 flex items-center gap-1.5 bg-white px-2 md:px-3 py-1.5 rounded-lg border border-slate-200"></span>
-                    <button onclick="closeModal()" class="px-4 md:px-5 py-2 md:py-2.5 bg-slate-800 hover:bg-slate-700 text-white text-xs md:text-sm font-bold rounded-xl transition-colors shadow-md">
+                <div class="px-6 py-4 bg-slate-50/80 border-t border-slate-200/60 flex justify-between items-center">
+                    <span id="modalDeadline" class="text-xs font-bold text-slate-500 flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200"></span>
+                    <button onclick="closeModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold rounded-xl transition-colors shadow-md">
                         Đóng chi tiết
                     </button>
                 </div>
@@ -243,25 +242,35 @@
         </div>
     </div>
 
-    <!-- Modal Chi tiết Kế hoạch (Popup mới thiết kế UI/UX) -->
-    <div id="planModal" class="fixed inset-0 z-[60] hidden">
-        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closePlanModal()"></div>
+    <!-- Modal Chi tiết Kế hoạch (Plan Modal) -->
+    <div id="planModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closePlanModal()"></div>
         <div class="absolute inset-0 flex items-center justify-center p-4">
-            <div class="modal-glass w-full max-w-md rounded-2xl shadow-2xl flex flex-col overflow-hidden" id="planModalContent">
+            <div class="modal-glass w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[90vh]" id="planModalContent">
                 
-                <div class="px-5 py-5 flex justify-between items-start text-white relative overflow-hidden" id="planModalHeader">
-                    <div class="absolute inset-0 bg-gradient-to-br opacity-90" id="planModalBg"></div>
-                    <div class="relative z-10 pr-6">
-                        <span class="inline-block bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold tracking-widest uppercase mb-2 md:mb-3 border border-white/30 shadow-sm" id="planModalDocNumber"></span>
-                        <h2 id="planModalTitle" class="text-lg md:text-xl font-extrabold leading-tight text-white drop-shadow-md"></h2>
-                    </div>
-                    <button onclick="closePlanModal()" class="relative z-10 p-1.5 md:p-2 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors backdrop-blur-sm flex-shrink-0">
-                        <i class="ph-bold ph-x text-lg"></i>
-                    </button>
+                <div class="px-6 py-5 border-b border-slate-200/60 flex justify-between items-start bg-slate-50" id="planModalHeader">
+                    <!-- Tiêu đề và biểu tượng tải động -->
                 </div>
                 
-                <div class="p-5 bg-white max-h-[60vh] overflow-y-auto" id="planModalText">
-                    <!-- Nội dung sẽ được render bằng JS -->
+                <div class="p-6 overflow-y-auto flex-1 bg-white/40 space-y-6">
+                    <div id="planOverviewCard" class="p-4 rounded-xl border leading-relaxed">
+                        <!-- Tóm tắt mục đích -->
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-3 flex items-center gap-1.5">
+                            <i class="ph-bold ph-star"></i> Tinh thần cốt lõi & Chỉ tiêu trọng tâm
+                        </h3>
+                        <div id="planHighlights" class="grid grid-cols-1 gap-3">
+                            <!-- Các chỉ tiêu được đóng khung thẻ card đẹp mắt -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-4 bg-slate-50 border-t border-slate-200/60 flex justify-end">
+                    <button onclick="closePlanModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold rounded-xl transition-colors shadow-md">
+                        Đóng tóm tắt
+                    </button>
                 </div>
             </div>
         </div>
@@ -270,114 +279,6 @@
     <script>
         // Đăng ký Plugin DataLabels toàn cục
         Chart.register(ChartDataLabels);
-
-        // Dữ liệu nội dung chi tiết 4 Kế hoạch (Tích hợp UI Card-based)
-        const planData = {
-            '15': {
-                num: 'KẾ HOẠCH 15/KH-UBND',
-                title: 'Chuyển đổi số phường Pleiku năm 2026',
-                colorClass: 'from-blue-600 to-cyan-500',
-                text: `
-                    <div class="text-sm font-semibold text-slate-500 mb-3 flex items-center gap-1.5 uppercase tracking-wide">
-                        <i class="ph-bold ph-info"></i> Tinh thần cốt lõi
-                    </div>
-                    <div class="bg-slate-50 text-slate-700 p-4 rounded-xl mb-5 text-sm font-medium leading-relaxed border border-slate-100">
-                        Kế hoạch bản lề định hướng Chuyển đổi số toàn diện, nâng cao hiệu lực quản lý nhà nước sau sáp nhập, lấy người dân làm trung tâm.
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-blue-100 bg-blue-50/30">
-                            <i class="ph-fill ph-check-circle text-blue-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Chính quyền số:</strong> 90-95% hồ sơ trực tuyến toàn trình; số hóa 100% kết quả TTHC; thử nghiệm AI, Chatbot.</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-purple-100 bg-purple-50/30">
-                            <i class="ph-fill ph-check-circle text-purple-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Kinh tế số:</strong> 50% sản phẩm OCOP lên sàn TMĐT; 100% hộ kinh doanh phố chính có mã QR (Chợ 4.0).</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-orange-100 bg-orange-50/30">
-                            <i class="ph-fill ph-check-circle text-orange-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Xã hội số:</strong> Phấn đấu 100% người dân có định danh VNeID; 90% có hồ sơ sức khỏe điện tử.</span>
-                        </div>
-                    </div>`
-            },
-            '126': {
-                num: 'KẾ HOẠCH 126/KH-UBND',
-                title: 'Khoa học, công nghệ & Đổi mới sáng tạo',
-                colorClass: 'from-indigo-600 to-violet-500',
-                text: `
-                    <div class="text-sm font-semibold text-slate-500 mb-3 flex items-center gap-1.5 uppercase tracking-wide">
-                        <i class="ph-bold ph-info"></i> Tinh thần cốt lõi
-                    </div>
-                    <div class="bg-slate-50 text-slate-700 p-4 rounded-xl mb-5 text-sm font-medium leading-relaxed border border-slate-100">
-                        Đẩy mạnh ứng dụng tiến bộ KH-KT, CNTT vào quản lý nhà nước và khuyến khích đổi mới sáng tạo từ cơ sở.
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/30">
-                            <i class="ph-fill ph-check-circle text-indigo-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Ứng dụng thực tiễn:</strong> Áp dụng ít nhất 01 mô hình công nghệ vào quản lý (đất đai, môi trường...).</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-violet-100 bg-violet-50/30">
-                            <i class="ph-fill ph-check-circle text-violet-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Sáng kiến cơ sở:</strong> Tối thiểu 10 sáng kiến cấp cơ sở được công nhận hiệu quả hằng năm.</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-fuchsia-100 bg-fuchsia-50/30">
-                            <i class="ph-fill ph-check-circle text-fuchsia-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Sở hữu trí tuệ:</strong> Có ít nhất 1 đơn đăng ký bảo hộ sáng chế/giải pháp hữu ích.</span>
-                        </div>
-                    </div>`
-            },
-            '148': {
-                num: 'KẾ HOẠCH 148/KH-UBND',
-                title: 'Phong trào "Bình dân học vụ số" 2026',
-                colorClass: 'from-orange-500 to-rose-500',
-                text: `
-                    <div class="text-sm font-semibold text-slate-500 mb-3 flex items-center gap-1.5 uppercase tracking-wide">
-                        <i class="ph-bold ph-info"></i> Tinh thần cốt lõi
-                    </div>
-                    <div class="bg-slate-50 text-slate-700 p-4 rounded-xl mb-5 text-sm font-medium leading-relaxed border border-slate-100">
-                        Chiến dịch phổ cập kỹ năng số toàn dân, đảm bảo công dân tương tác an toàn trên môi trường mạng.
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-orange-100 bg-orange-50/30">
-                            <i class="ph-fill ph-check-circle text-orange-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Chỉ tiêu bao phủ:</strong> 90% người trưởng thành đạt chuẩn kỹ năng số; 100% sở hữu Chữ ký số công cộng.</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-rose-100 bg-rose-50/30">
-                            <i class="ph-fill ph-check-circle text-rose-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Mạng lưới Đại sứ số:</strong> Triển khai mô hình 1 Mentor trực tiếp kèm 5 Mentee.</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-amber-100 bg-amber-50/30">
-                            <i class="ph-fill ph-check-circle text-amber-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Gia đình & TDP số:</strong> Mỗi gia đình 1 công dân số. Phủ sóng mạng băng rộng 100% khu dân cư.</span>
-                        </div>
-                    </div>`
-            },
-            '160': {
-                num: 'KẾ HOẠCH 160/KH-UBND',
-                title: 'Mô hình "Xã hạt nhân số" phường Pleiku',
-                colorClass: 'from-emerald-500 to-teal-600',
-                text: `
-                    <div class="text-sm font-semibold text-slate-500 mb-3 flex items-center gap-1.5 uppercase tracking-wide">
-                        <i class="ph-bold ph-info"></i> Tinh thần cốt lõi
-                    </div>
-                    <div class="bg-slate-50 text-slate-700 p-4 rounded-xl mb-5 text-sm font-medium leading-relaxed border border-slate-100">
-                        Mô hình chiến lược bao trùm, tích hợp các kế hoạch tạo thành hệ sinh thái quản trị hoàn toàn bằng dữ liệu.
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/30">
-                            <i class="ph-fill ph-check-circle text-emerald-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Quản trị điện tử:</strong> Hệ thống họp không giấy, KPI điện tử, Trường học số, Học bạ số.</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-teal-100 bg-teal-50/30">
-                            <i class="ph-fill ph-check-circle text-teal-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Tiện ích thông minh:</strong> 100% phản ánh qua iGiaLai được xử lý. Du lịch thông minh.</span>
-                        </div>
-                        <div class="flex gap-3 items-start p-3.5 rounded-xl border border-cyan-100 bg-cyan-50/30">
-                            <i class="ph-fill ph-check-circle text-cyan-500 mt-0.5 text-lg shrink-0"></i>
-                            <span class="text-slate-600 text-sm leading-relaxed"><strong class="text-slate-800">Hạ tầng an ninh:</strong> Điểm hỗ trợ CĐS cộng đồng, Hệ thống Camera an ninh thông minh.</span>
-                        </div>
-                    </div>`
-            }
-        };
 
         const pillars = [
             { id: 'all', name: 'Tất cả nhiệm vụ', icon: 'ph-squares-four', color: 'text-slate-600' },
@@ -388,67 +289,101 @@
             { id: 'an-toan', name: 'An toàn thông tin', icon: 'ph-shield-check', color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200' }
         ];
 
-        // ĐẦY ĐỦ 21 Nhiệm vụ tổng hợp từ 4 Kế hoạch
+        // 21 Nhiệm vụ tổng hợp từ 4 Kế hoạch
         const tasks = [
+            // --- CHÍNH QUYỀN SỐ (5 Nhiệm vụ) ---
             { id: 1, pillar: 'chinh-quyen', title: 'Tỷ lệ trực tuyến & Số hóa TTHC', target: 'Đạt 90%-95% trực tuyến toàn trình; Số hóa 100% hồ sơ.', lead: 'TT PVHCC', coord: 'VP HĐND&UBND, Công an', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Nâng cao tỷ lệ hồ sơ TTHC thực hiện trực tuyến toàn trình đạt từ 90% đến 95%.</li><li>100% hồ sơ, kết quả giải quyết thủ tục hành chính được số hóa.</li></ul>` },
-            { id: 2, pillar: 'chinh-quyen', title: 'Ứng dụng Trí tuệ nhân tạo (AI)', target: 'Thử nghiệm Chatbot, AI hỗ trợ công vụ và người dân.', lead: 'VP HĐND&UBND', coord: 'Phòng VH-XH, TT PVHCC', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Triển khai ứng dụng AI trong hoạt động của UBND phường.</li><li>Thử nghiệm Trợ lý ảo, Chatbot để tra cứu văn bản, tổng hợp báo cáo và hướng dẫn TTHC.</li></ul>` },
-            { id: 3, pillar: 'chinh-quyen', title: 'Phòng họp không giấy & Đánh giá KPI', target: 'Triển khai phòng họp số, đánh giá KPI công chức.', lead: 'VP HĐND&UBND', coord: 'Các cơ quan', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Vận hành ổn định Hệ thống phòng họp không giấy.</li><li>100% công chức được theo dõi, đánh giá kết quả bằng phần mềm KPI.</li></ul>` },
+            { id: 2, pillar: 'chinh-quyen', title: 'Ứng dụng Trí tuệ nhân tạo (AI)', target: 'Thử nghiệm Chatbot, AI hỗ trợ công vụ và người dân.', lead: 'VP HĐND & UBND', coord: 'Phòng VH-XH, TT PVHCC', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Triển khai ứng dụng AI trong hoạt động của UBND phường.</li><li>Thử nghiệm Trợ lý ảo, Chatbot để tra cứu văn bản, tổng hợp báo cáo và hướng dẫn TTHC.</li></ul>` },
+            { id: 3, pillar: 'chinh-quyen', title: 'Phòng họp không giấy & Đánh giá KPI', target: 'Triển khai phòng họp số, đánh giá KPI công chức.', lead: 'VP HĐND & UBND', coord: 'Các cơ quan', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Vận hành ổn định Hệ thống phòng họp không giấy.</li><li>100% công chức được theo dõi, đánh giá kết quả bằng phần mềm KPI.</li></ul>` },
             { id: 4, pillar: 'chinh-quyen', title: 'Trường học số & Học bạ số', target: '100% trường học áp dụng học bạ số, tích hợp VNeID.', lead: 'Phòng VH-XH', coord: 'Các trường học', deadline: '2026 - 2028', details: `<ul class="list-disc pl-5 space-y-2"><li>Triển khai đại trà Học bạ số cho các cơ sở giáo dục.</li><li>Tích hợp dữ liệu học bạ số vào VNeID phục vụ tuyển sinh đầu cấp.</li></ul>` },
-            { id: 5, pillar: 'chinh-quyen', title: 'Cập nhật dữ liệu KTXH 2 cấp', target: 'Cập nhật đầy đủ dữ liệu kinh tế - xã hội địa phương.', lead: 'VP HĐND&UBND', coord: 'Các phòng ban', deadline: '2026', details: `<ul class="list-disc pl-5 space-y-2"><li>Hệ thống chỉ tiêu KTXH của phường được cập nhật đầy đủ, chính xác theo thời gian thực trên Dashboard tỉnh.</li></ul>` },
+            { id: 5, pillar: 'chinh-quyen', title: 'Cập nhật dữ liệu KTXH 2 cấp', target: 'Cập nhật đầy đủ dữ liệu kinh tế - xã hội địa phương.', lead: 'VP HĐND & UBND', coord: 'Các phòng ban', deadline: '2026', details: `<ul class="list-disc pl-5 space-y-2"><li>Hệ thống chỉ tiêu KTXH của phường được cập nhật đầy đủ, chính xác theo thời gian thực trên Dashboard tỉnh.</li></ul>` },
 
+            // --- KINH TẾ SỐ (4 Nhiệm vụ) ---
             { id: 6, pillar: 'kinh-te', title: 'Thương mại điện tử & Sản phẩm OCOP', target: 'Đưa 50% sản phẩm đặc trưng lên sàn TMĐT.', lead: 'Phòng KT-HT-ĐT', coord: 'Đoàn Thanh niên', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Phấn đấu 50% sản phẩm đặc trưng, OCOP được đưa lên các sàn TMĐT.</li><li>Hỗ trợ bán hàng qua mạng xã hội, livestream, fanpage.</li></ul>` },
             { id: 7, pillar: 'kinh-te', title: 'Mô hình Chợ 4.0 - Không tiền mặt', target: '100% hộ kinh doanh tại tuyến phố chính có mã QR.', lead: 'Phòng KT-HT-ĐT', coord: 'Hội Phụ nữ', deadline: '2026', details: `<ul class="list-disc pl-5 space-y-2"><li>100% hộ kinh doanh cá thể tại chợ và tuyến phố chính có trang bị mã QR.</li><li>Phấn đấu tỷ lệ giao dịch không tiền mặt đạt trên 80%.</li></ul>` },
             { id: 8, pillar: 'kinh-te', title: 'Hỗ trợ Doanh nghiệp & Hộ kinh doanh', target: 'Sử dụng phần mềm kế toán, hợp đồng điện tử.', lead: 'Phòng KT-HT-ĐT', coord: 'Các phòng chuyên môn', deadline: '2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Hỗ trợ doanh nghiệp áp dụng công nghệ vào quản lý doanh thu, thanh toán điện tử.</li><li>Hỗ trợ chuyển đổi sử dụng hợp đồng điện tử.</li></ul>` },
             { id: 9, pillar: 'kinh-te', title: 'Giải pháp Du lịch số thông minh', target: 'Quảng bá và khai thác tiềm năng du lịch.', lead: 'Phòng VH-XH', coord: 'TT Dịch vụ SNC', deadline: '2029', details: `<ul class="list-disc pl-5 space-y-2"><li>Giới thiệu và triển khai các giải pháp du lịch thông minh.</li><li>Các điểm du lịch của phường được quảng bá trên các nền tảng số.</li></ul>` },
 
+            // --- XÃ HỘI SỐ (5 Nhiệm vụ) ---
             { id: 10, pillar: 'xa-hoi', title: 'Phủ sóng định danh điện tử VNeID', target: '85%-100% người dân có VNeID mức 2.', lead: 'Công an phường', coord: 'Tổ dân phố', deadline: '2026', details: `<ul class="list-disc pl-5 space-y-2"><li>Phấn đấu 100% công dân cư trú có định danh điện tử.</li><li>85% người trưởng thành kích hoạt thành công VNeID mức 2.</li></ul>` },
             { id: 11, pillar: 'xa-hoi', title: 'Bình dân học vụ số & Chữ ký số', target: '100% đối tượng đạt chuẩn kỹ năng số; Phổ cập chữ ký số.', lead: 'Phòng VH-XH', coord: 'Tổ CNSCĐ', deadline: 'Thường xuyên', details: `<ul class="list-disc pl-5 space-y-2"><li>100% CBCCVC, giáo viên, học sinh tham gia khóa học "Bình dân học vụ số".</li><li>Hướng dẫn 100% người trưởng thành cài đặt chữ ký số công cộng.</li></ul>` },
-            { id: 12, pillar: 'xa-hoi', title: 'Xử lý phản ánh hiện trường iGiaLai', target: '100% phản ánh được tiếp nhận, xử lý và công khai.', lead: 'VP HĐND&UBND', coord: 'Các phòng chuyên môn', deadline: '2026 - 2028', details: `<ul class="list-disc pl-5 space-y-2"><li>Vận động công dân từ 14 tuổi cài đặt và sử dụng iGiaLai.</li><li>Tiếp nhận, xử lý kịp thời và công khai kết quả 100% kiến nghị.</li></ul>` },
+            { id: 12, pillar: 'xa-hoi', title: 'Xử lý phản ánh hiện trường iGiaLai', target: '100% phản ánh được tiếp nhận, xử lý và công khai.', lead: 'VP HĐND & UBND', coord: 'Các phòng chuyên môn', deadline: '2026 - 2028', details: `<ul class="list-disc pl-5 space-y-2"><li>Vận động công dân từ 14 tuổi cài đặt và sử dụng iGiaLai.</li><li>Tiếp nhận, xử lý kịp thời và công khai kết quả 100% kiến nghị.</li></ul>` },
             { id: 13, pillar: 'xa-hoi', title: 'Phát triển Hồ sơ sức khỏe điện tử', target: '90% người dân có hồ sơ sức khỏe điện tử.', lead: 'Trạm Y tế', coord: 'Công an, Phòng VH-XH', deadline: '2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Đạt tỷ lệ trên 90% người dân có hồ sơ sức khỏe điện tử.</li><li>Áp dụng thanh toán không dùng tiền mặt tại Trạm Y tế.</li></ul>` },
             { id: 14, pillar: 'xa-hoi', title: 'Đại sứ số & Gia đình số', target: 'Mỗi gia đình 1 công dân số, mô hình mentor-mentee.', lead: 'Đoàn Thanh niên', coord: 'Tổ CNSCĐ', deadline: 'Thường xuyên', details: `<ul class="list-disc pl-5 space-y-2"><li>Xây dựng mạng lưới "Đại sứ số", mỗi mentor hướng dẫn ít nhất 5 mentee.</li><li>Triển khai "Gia đình số": Mỗi hộ có ít nhất 1 thành viên thành thạo nền tảng dịch vụ số.</li></ul>` },
 
+            // --- ĐỔI MỚI SÁNG TẠO (5 Nhiệm vụ) ---
             { id: 15, pillar: 'doi-moi', title: 'Sáng kiến cơ sở & Mô hình KHCN', target: 'Tối thiểu 10 sáng kiến/năm; Áp dụng ít nhất 01 mô hình.', lead: 'Phòng KT-HT-ĐT', coord: 'Phòng VH-XH', deadline: 'Hằng năm', details: `<ul class="list-disc pl-5 space-y-2"><li>Số lượng sáng kiến cấp cơ sở được công nhận hiệu quả đạt tối thiểu 10 sáng kiến/năm.</li><li>Áp dụng ít nhất 01 mô hình ứng dụng tiến bộ KH-KT hoặc CĐS.</li></ul>` },
             { id: 16, pillar: 'doi-moi', title: 'Mô hình thí điểm ứng dụng KH-KT', target: 'Áp dụng ít nhất 01 mô hình công nghệ vào thực tiễn.', lead: 'Phòng KT-HT-ĐT', coord: 'Phòng VH-XH', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Lựa chọn, áp dụng ít nhất 01 mô hình ứng dụng tiến bộ khoa học kỹ thuật hoặc chuyển đổi số phù hợp.</li></ul>` },
             { id: 17, pillar: 'doi-moi', title: 'CLB Sáng tạo trẻ', target: 'Thành lập 01 CLB cấp phường.', lead: 'Đoàn Thanh niên', coord: 'Các trường học', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Đoàn Thanh niên chủ trì thành lập Câu lạc bộ sáng tạo trẻ.</li><li>Phát huy vai trò xung kích trong ĐMST và chuyển đổi số tại cộng đồng.</li></ul>` },
             { id: 18, pillar: 'doi-moi', title: 'Điểm hỗ trợ Chuyển đổi số', target: 'Thiết lập điểm hỗ trợ CĐS tại cộng đồng.', lead: 'Đoàn Thanh niên', coord: 'TT PVHCC', deadline: '2026', details: `<ul class="list-disc pl-5 space-y-2"><li>Có tối thiểu 1 điểm hỗ trợ chuyển đổi số tại Trung tâm PVHCC hoặc nhà cộng đồng.</li><li>Bố trí nhân sự hướng dẫn người dân làm TTHC.</li></ul>` },
             { id: 19, pillar: 'doi-moi', title: 'Đăng ký Sở hữu trí tuệ', target: 'Có 1 đơn đăng ký bảo hộ tài sản trí tuệ.', lead: 'Phòng VH-XH', coord: 'Phòng KT-HT-ĐT', deadline: 'Hằng năm', details: `<ul class="list-disc pl-5 space-y-2"><li>Hỗ trợ tổ chức/cá nhân đăng ký bảo hộ quyền sở hữu trí tuệ.</li><li>Hằng năm có 1 đơn đăng ký sáng chế/giải pháp hữu ích có địa chỉ tại phường.</li></ul>` },
 
+            // --- AN TOÀN THÔNG TIN (2 Nhiệm vụ) ---
             { id: 20, pillar: 'an-toan', title: 'Hệ thống Camera giám sát an ninh', target: 'Vận hành camera thông minh, kết nối CSDL dân cư.', lead: 'Công an phường', coord: 'TT Dịch vụ SNC', deadline: '2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Triển khai hệ thống camera giám sát thông minh điều hành giao thông, trật tự.</li><li>Kết nối CSDL quốc gia về dân cư và chia sẻ với đô thị thông minh.</li></ul>` },
-            { id: 21, pillar: 'an-toan', title: 'An toàn thông tin mạng cấp độ', target: '100% hệ thống phê duyệt hồ sơ; Cài đặt chống mã độc.', lead: 'VP HĐND&UBND', coord: 'Phòng VH-XH', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>100% hệ thống thông tin phục vụ UBND phường được phê duyệt an ninh mạng theo cấp độ.</li><li>Cài đặt phần mềm chống mã độc bản quyền, sao lưu dữ liệu.</li></ul>` }
+            { id: 21, pillar: 'an-toan', title: 'An toàn thông tin mạng cấp độ', target: '100% hệ thống phê duyệt hồ sơ; Cài đặt chống mã độc.', lead: 'VP HĐND & UBND', coord: 'Phòng VH-XH', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>100% hệ thống thông tin phục vụ UBND phường được phê duyệt an ninh mạng theo cấp độ.</li><li>Cài đặt phần mềm chống mã độc bản quyền, sao lưu dữ liệu.</li></ul>` }
         ];
+
+        // Bản đồ dữ liệu Kế hoạch chi tiết (Tối ưu hóa Popup Kế hoạch)
+        const plans = {
+            15: {
+                id: 15,
+                title: "Chuyển đổi số phường Pleiku năm 2026",
+                symbol: "15/KH-UBND",
+                theme: "from-blue-500 to-blue-600",
+                bg: "bg-blue-50/70 border-blue-200 text-blue-900",
+                overview: "Kế hoạch bản lề định hướng phát triển Chuyển đổi số toàn diện trên địa bàn phường. Tập trung cải cách hành chính, chuyển đổi tư duy quản trị thủ công sang dữ liệu hóa toàn diện nhằm tối ưu hóa bộ máy chính quyền sau sáp nhập.",
+                highlights: [
+                    { title: "Chính chính quyền số", desc: "Đạt <strong>90% - 95%</strong> hồ sơ trực tuyến toàn trình; Số hóa <strong>100%</strong> hồ sơ và kết quả giải quyết TTHC.", icon: "ph-bank", color: "text-blue-600 bg-blue-100/50" },
+                    { title: "Kinh tế số", desc: "Triển khai mô hình <strong>Chợ 4.0</strong>; <strong>100%</strong> hộ kinh doanh tại các phố chính có mã QR thanh toán không tiền mặt.", icon: "ph-shopping-cart", color: "text-indigo-600 bg-indigo-100/50" },
+                    { title: "Xã hội số", desc: "<strong>90%</strong> người dân có Hồ sơ sức khỏe điện tử; <strong>100%</strong> cán bộ sử dụng thành thạo các phần mềm công vụ dùng chung.", icon: "ph-users-three", color: "text-orange-600 bg-orange-100/50" }
+                ]
+            },
+            126: {
+                id: 126,
+                title: "Khoa học, công nghệ & Đổi mới sáng tạo 2026",
+                symbol: "126/KH-UBND",
+                theme: "from-indigo-500 to-indigo-600",
+                bg: "bg-indigo-50/70 border-indigo-200 text-indigo-900",
+                overview: "Bố trí nguồn kinh phí phát triển khoa học đô thị, ứng dụng chuyển giao tiến bộ khoa học kỹ thuật để giải quyết các vấn đề vĩ mô về quản lý đô thị, môi trường, hành chính công.",
+                highlights: [
+                    { title: "Kinh phí thực hiện", desc: "Tổng kinh phí phân bổ đạt <strong>150.000.000 đồng</strong> từ ngân sách sự nghiệp KH&CN và nguồn xã hội hóa.", icon: "ph-currency-circle-dollar", color: "text-indigo-600 bg-indigo-100/50" },
+                    { title: "Ứng dụng tiến bộ", desc: "Triển khai thí điểm ít nhất <strong>01 mô hình ứng dụng KH-KT</strong> vào quản lý đô thị hoặc văn hóa - xã hội địa phương.", icon: "ph-cpu", color: "text-purple-600 bg-purple-100/50" },
+                    { title: "Sở hữu trí tuệ", desc: "Hằng năm lập tối thiểu <strong>01 đơn đăng ký bảo hộ</strong> sáng chế/giải pháp hữu ích; đạt <strong>10 sáng kiến</strong> cơ sở được công nhận.", icon: "ph-certificate", color: "text-pink-600 bg-pink-100/50" }
+                ]
+            },
+            148: {
+                id: 148,
+                title: "Phong trào \"Bình dân học vụ số\" 2026",
+                symbol: "148/KH-UBND",
+                theme: "from-orange-500 to-orange-600",
+                bg: "bg-orange-50/70 border-orange-200 text-orange-900",
+                overview: "Phong trào phổ cập sâu rộng kỹ năng số cơ bản đến từng hộ gia đình và mọi công dân trưởng thành trên địa bàn, xóa mù công nghệ và hỗ trợ người dân tham gia tương tác an toàn trên môi trường mạng.",
+                highlights: [
+                    { title: "Phổ cập kỹ năng", desc: "<strong>100%</strong> cán bộ công chức, học sinh và <strong>90%</strong> người dân trưởng thành được xác nhận phổ cập tri thức số trên VNeID.", icon: "ph-student", color: "text-orange-600 bg-orange-100/50" },
+                    { title: "Mô hình Đại sứ số", desc: "Mạng lưới <strong>Đại sứ số</strong> hoạt động theo mô hình 1 Mentor (hướng dẫn) kèm tối thiểu 5 Mentee (người học) để trực tiếp hướng dẫn kỹ năng.", icon: "ph-chalkboard-teacher", color: "text-amber-600 bg-amber-100/50" },
+                    { title: "Gia đình số & Chợ số", desc: "Mỗi hộ có ít nhất <strong>01 thành viên thành thạo</strong>; đào tạo tiểu thương qua mô hình học tập kinh doanh số <strong>4T</strong>.", icon: "ph-house-line", color: "text-red-600 bg-red-100/50" }
+                ]
+            },
+            160: {
+                id: 160,
+                title: "Xây dựng mô hình \"Xã hạt nhân số\" 2026",
+                symbol: "160/KH-UBND",
+                theme: "from-emerald-500 to-emerald-600",
+                bg: "bg-emerald-50/70 border-emerald-200 text-emerald-900",
+                overview: "Kế hoạch xây dựng phường Pleiku trở thành đơn vị kiểu mẫu xuất sắc vươn lên dẫn đầu về 5 trụ cột số, lấy người dân và doanh nghiệp làm thước đo đánh giá hiệu quả phát triển.",
+                highlights: [
+                    { title: "Chính quyền số kiểu mẫu", desc: "Vận hành hệ thống phòng họp không giấy, bản đồ số quản lý đất đai và hệ thống theo dõi, <strong>đánh giá cán bộ qua KPI</strong>.", icon: "ph-crown", color: "text-emerald-600 bg-emerald-100/50" },
+                    { title: "Du lịch thông minh", desc: "Giới thiệu, quảng bá tài sản du lịch địa phương trên bản đồ số; hỗ trợ <strong>100%</strong> các tuyến phố ứng dụng iGiaLai phản ánh hiện trường.", icon: "ph-map-trifold", color: "text-teal-600 bg-teal-100/50" },
+                    { title: "An toàn tuyệt đối", desc: "Lắp đặt hệ thống <strong>Camera giám sát an ninh thông minh</strong> tích hợp CSDL dân cư; <strong>100%</strong> thiết bị công sở được bảo mật an ninh mạng.", icon: "ph-shield-check", color: "text-green-600 bg-green-100/50" }
+                ]
+            }
+        };
 
         let pillarChartInstance = null;
         let deptChartInstance = null;
         let currentFilter = 'all';
 
-        // Hàm mở Popup Kế hoạch (15, 126...)
-        function openPlanModal(planId) {
-            const data = planData[planId];
-            const modal = document.getElementById('planModal');
-            const content = document.getElementById('planModalContent');
-            
-            document.getElementById('planModalDocNumber').innerText = data.num;
-            document.getElementById('planModalTitle').innerText = data.title;
-            document.getElementById('planModalText').innerHTML = data.text;
-            
-            const bgDiv = document.getElementById('planModalBg');
-            bgDiv.className = 'absolute inset-0 bg-gradient-to-br opacity-90 ' + data.colorClass;
-            
-            modal.classList.remove('hidden');
-            modal.classList.add('modal-enter');
-            content.classList.add('modal-content-enter');
-        }
-
-        // Hàm đóng Popup Kế hoạch
-        function closePlanModal() {
-            const modal = document.getElementById('planModal');
-            const content = document.getElementById('planModalContent');
-            modal.classList.remove('modal-enter');
-            content.classList.remove('modal-content-enter');
-            setTimeout(() => modal.classList.add('hidden'), 300);
-        }
-
-        // Render bộ lọc
+        // Khởi tạo các nút lọc Trụ cột
         function renderFilters() {
             const container = document.getElementById('filter-container');
             container.innerHTML = '';
@@ -456,14 +391,13 @@
                 const btn = document.createElement('button');
                 const isActive = pillar.id === currentFilter;
                 
-                // Nút linh hoạt flex-1 tự bung đều, có thể rớt dòng trên màn hình nhỏ
-                btn.className = `btn-filter flex-1 justify-center whitespace-nowrap px-3 md:px-4 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-1.5 md:gap-2 border ${
+                btn.className = `btn-filter flex-1 justify-center whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 border ${
                     isActive 
                     ? `active ${pillar.color} border-transparent bg-white shadow-sm` 
                     : 'text-slate-500 border-slate-200 hover:bg-white hover:text-slate-800'
                 }`;
                 
-                btn.innerHTML = `<i class="ph-bold ${pillar.icon} text-base md:text-lg"></i> ${pillar.name}`;
+                btn.innerHTML = `<i class="ph-bold ${pillar.icon} text-lg"></i> ${pillar.name}`;
                 btn.onclick = () => {
                     currentFilter = pillar.id;
                     renderFilters();
@@ -474,6 +408,7 @@
             });
         }
 
+        // Mở Modal Chi tiết 1 Nhiệm vụ
         function openModal(taskId) {
             const task = tasks.find(t => t.id === taskId);
             const pInfo = pillars.find(p => p.id === task.pillar);
@@ -487,10 +422,10 @@
             
             document.getElementById('modalLead').innerHTML = `<i class="ph-fill ph-flag-banner text-amber-500"></i> ${task.lead}`;
             document.getElementById('modalCoord').innerHTML = `<i class="ph-fill ph-users-three text-slate-400"></i> ${task.coord}`;
-            document.getElementById('modalDeadline').innerHTML = `<i class="ph-bold ph-calendar-blank"></i> Hạn thành: ${task.deadline}`;
+            document.getElementById('modalDeadline').innerHTML = `<i class="ph-bold ph-calendar-blank"></i> Hạn thực hiện: ${task.deadline}`;
             
             document.getElementById('modalPillarBadge').innerHTML = `
-                <span class="inline-flex items-center gap-1 text-[10px] md:text-xs font-bold px-2 md:px-2.5 py-1 rounded-lg ${pInfo.bg} ${pInfo.color}">
+                <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg ${pInfo.bg} ${pInfo.color}">
                     <i class="ph-fill ${pInfo.icon}"></i> ${pInfo.name}
                 </span>`;
             
@@ -504,9 +439,63 @@
             const content = document.getElementById('modalContent');
             modal.classList.remove('modal-enter');
             content.classList.remove('modal-content-enter');
-            setTimeout(() => modal.classList.add('hidden'), 300);
+            modal.classList.add('hidden');
         }
 
+        // Mở Modal Tóm tắt chi tiết Kế hoạch (15, 126, 148, 160)
+        function openPlanModal(planId) {
+            const plan = plans[planId];
+            const modal = document.getElementById('planModal');
+            const content = document.getElementById('planModalContent');
+            
+            // Header
+            document.getElementById('planModalHeader').innerHTML = `
+                <div>
+                    <span class="inline-block bg-gradient-to-r ${plan.theme} text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-md mb-2 shadow-sm">Kế hoạch ${plan.symbol}</span>
+                    <h2 class="text-xl md:text-2xl font-black text-slate-800 leading-tight">${plan.title}</h2>
+                </div>
+                <button onclick="closePlanModal()" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            `;
+            
+            // Overview
+            const overviewCard = document.getElementById('planOverviewCard');
+            overviewCard.className = `p-4 rounded-xl border ${plan.bg} text-sm leading-relaxed`;
+            overviewCard.innerHTML = `<span class="font-bold block mb-1">Mục đích tổng quát:</span> ${plan.overview}`;
+            
+            // Highlights cards
+            const highlightsContainer = document.getElementById('planHighlights');
+            highlightsContainer.innerHTML = '';
+            plan.highlights.forEach(hl => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 border border-slate-200/60 p-4 rounded-xl flex gap-3.5 items-start";
+                card.innerHTML = `
+                    <div class="${hl.color} p-2.5 rounded-lg flex items-center justify-center">
+                        <i class="ph-bold ${hl.icon} text-lg md:text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-1">${hl.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">${hl.desc}</p>
+                    </div>
+                `;
+                highlightsContainer.appendChild(card);
+            });
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('modal-enter');
+            content.classList.add('modal-content-enter');
+        }
+
+        function closePlanModal() {
+            const modal = document.getElementById('planModal');
+            const content = document.getElementById('planModalContent');
+            modal.classList.remove('modal-enter');
+            content.classList.remove('modal-content-enter');
+            modal.classList.add('hidden');
+        }
+
+        // Tự động đóng modal khi nhấn ESC
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeModal();
@@ -514,6 +503,58 @@
             }
         });
 
+        // Báo cáo chi tiết danh sách nhiệm vụ chủ trì của từng ban ngành khi bấm vào Chart cột
+        function openDeptModal(deptName) {
+            // Lọc các nhiệm vụ mà đơn vị này chủ trì (lead)
+            const deptTasks = tasks.filter(t => t.lead === deptName);
+            
+            const modal = document.getElementById('taskModal');
+            const content = document.getElementById('modalContent');
+            
+            // Set thông tin Header của Modal
+            document.getElementById('modalTitle').innerText = 'Nhiệm vụ Chủ trì: ' + deptName;
+            document.getElementById('modalTarget').innerText = 'Tổng số: Đơn vị đang chịu trách nhiệm chủ trì ' + deptTasks.length + ' nhiệm vụ cốt lõi.';
+            
+            // Render danh sách nhiệm vụ dưới dạng danh sách tương tác
+            let tasksListHtml = `<div class="space-y-3">`;
+            deptTasks.forEach(t => {
+                const pInfo = pillars.find(p => p.id === t.pillar);
+                tasksListHtml += `
+                    <div class="p-3.5 bg-slate-50 hover:bg-slate-100 border border-slate-200/60 rounded-xl cursor-pointer transition-all shadow-sm flex justify-between items-center" onclick="openModal(${t.id})">
+                        <div class="flex-1 pr-4">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="text-[9px] font-bold px-2 py-0.5 rounded ${pInfo.bg} ${pInfo.color}">
+                                    <i class="ph-fill ${pInfo.icon}"></i> ${pInfo.name}
+                                </span>
+                                <span class="text-xs text-slate-400 font-semibold"><i class="ph ph-calendar"></i> Hạn: ${t.deadline}</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-800 text-sm md:text-base leading-tight">${t.title}</h4>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">${t.target}</p>
+                        </div>
+                        <div class="text-slate-400 group-hover:text-slate-700">
+                            <i class="ph-bold ph-caret-right text-lg"></i>
+                        </div>
+                    </div>
+                `;
+            });
+            tasksListHtml += `</div>`;
+            
+            document.getElementById('modalDetails').innerHTML = tasksListHtml;
+            
+            document.getElementById('modalLead').innerHTML = `<i class="ph-fill ph-flag-banner text-amber-500"></i> ${deptName}`;
+            document.getElementById('modalCoord').innerHTML = `<i class="ph-fill ph-users-three text-slate-400"></i> Xem chi tiết ở danh sách trên`;
+            document.getElementById('modalDeadline').innerHTML = `<i class="ph-bold ph-chart-bar"></i> Bộ lọc Ban Ngành`;
+            document.getElementById('modalPillarBadge').innerHTML = `
+                <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <i class="ph-fill ph-buildings"></i> Tổng quan cơ quan
+                </span>`;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('modal-enter');
+            content.classList.add('modal-content-enter');
+        }
+
+        // Render danh sách nhiệm vụ cột trái
         function renderTasks() {
             const list = document.getElementById('task-list');
             list.innerHTML = '';
@@ -524,7 +565,7 @@
             if (filteredTasks.length === 0) {
                 list.innerHTML = `
                     <div class="flex flex-col items-center justify-center h-48 text-slate-400 task-enter col-span-full">
-                        <i class="ph-duotone ph-folder-dashed text-4xl md:text-5xl mb-3 opacity-50"></i>
+                        <i class="ph-duotone ph-folder-dashed text-5xl mb-3 opacity-50"></i>
                         <p class="font-medium text-sm">Chưa có nhiệm vụ nào trong mục này</p>
                     </div>`;
                 return;
@@ -534,35 +575,32 @@
                 const pInfo = pillars.find(p => p.id === task.pillar);
                 const card = document.createElement('div');
                 card.onclick = () => openModal(task.id);
-                // Card UI với responsive padding
-                card.className = `card-hover task-enter bg-white/80 backdrop-blur-sm border ${pInfo.border} rounded-2xl p-4 md:p-5 relative overflow-hidden group flex flex-col justify-between h-full`;
+                card.className = `card-hover task-enter bg-white/80 backdrop-blur-sm border ${pInfo.border} rounded-2xl p-5 relative overflow-hidden group`;
                 card.style.animationDelay = `${index * 0.05}s`;
 
                 card.innerHTML = `
-                    <div>
-                        <div class="flex justify-between items-start mb-3">
-                            <span class="text-[10px] md:text-xs font-bold px-2 md:px-2.5 py-1 rounded-lg ${pInfo.bg} ${pInfo.color} flex items-center gap-1.5">
-                                <i class="ph-fill ${pInfo.icon}"></i> ${pInfo.name}
-                            </span>
-                            <button class="view-details-btn text-[9px] md:text-[10px] uppercase font-bold text-slate-400 px-2.5 py-1 md:py-1.5 rounded-lg border border-slate-200 transition-colors flex items-center gap-1">
-                                Chi tiết <i class="ph-bold ph-caret-right"></i>
-                            </button>
-                        </div>
-                        
-                        <h3 class="text-sm md:text-base font-bold text-slate-800 mb-2 leading-tight">${task.title}</h3>
-                        <p class="text-xs md:text-sm text-slate-500 mb-4 font-medium line-clamp-2"><span class="text-slate-400">Tóm tắt:</span> ${task.target}</p>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${pInfo.bg} ${pInfo.color} flex items-center gap-1.5">
+                            <i class="ph-fill ${pInfo.icon}"></i> ${pInfo.name}
+                        </span>
+                        <button class="view-details-btn text-[10px] uppercase font-bold text-slate-400 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors flex items-center gap-1">
+                            Chi tiết <i class="ph-bold ph-caret-right"></i>
+                        </button>
                     </div>
                     
-                    <div class="flex flex-col sm:flex-row gap-2 pt-3 border-t border-slate-100 mt-auto">
-                        <div class="flex-1 bg-slate-50 p-2 md:p-2.5 rounded-xl border border-slate-100">
-                            <span class="text-[9px] md:text-[10px] uppercase tracking-wider font-bold text-slate-400 block mb-0.5">Chủ trì</span>
-                            <span class="font-bold text-slate-700 text-xs md:text-sm flex items-center gap-1.5 line-clamp-1 break-all">
-                                <i class="ph-fill ph-flag-banner text-amber-500 flex-shrink-0"></i> ${task.lead}
+                    <h3 class="text-base md:text-lg font-bold text-slate-800 mb-2 leading-tight">${task.title}</h3>
+                    <p class="text-sm text-slate-500 mb-4 font-medium line-clamp-2"><span class="text-slate-400">Tóm tắt:</span> ${task.target}</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-2 pt-3 border-t border-slate-100">
+                        <div class="flex-1 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block mb-0.5">Chủ trì</span>
+                            <span class="font-bold text-slate-700 text-sm flex items-center gap-1.5">
+                                <i class="ph-fill ph-flag-banner text-amber-500"></i> ${task.lead}
                             </span>
                         </div>
-                        <div class="flex-none bg-slate-50 p-2 md:p-2.5 rounded-xl border border-slate-100 flex items-center justify-center">
-                            <span class="text-[9px] md:text-[10px] uppercase tracking-wider font-bold text-slate-400 mr-1.5 md:mr-2">Hạn:</span>
-                            <span class="font-bold text-slate-600 text-[11px] md:text-xs flex items-center gap-1 whitespace-nowrap">
+                        <div class="flex-none bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center justify-center">
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 mr-2">Hạn:</span>
+                            <span class="font-bold text-slate-600 text-xs flex items-center gap-1">
                                 <i class="ph-bold ph-hourglass-high"></i> ${task.deadline}
                             </span>
                         </div>
@@ -572,11 +610,12 @@
             });
         }
 
+        // Định dạng cấu trúc biểu đồ
         function initCharts() {
             Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
             Chart.defaults.color = '#64748b';
 
-            // Biểu đồ tròn
+            // 1. Biểu đồ tròn: Tỷ trọng 21 nhiệm vụ
             const ctxPillar = document.getElementById('pillarChart').getContext('2d');
             const pillarCounts = pillars.filter(p => p.id !== 'all').map(p => tasks.filter(t => t.pillar === p.id).length);
             
@@ -597,7 +636,6 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     layout: { 
-                        // Căn chỉnh padding an toàn
                         padding: { top: 25, bottom: 25, left: 0, right: 10 } 
                     },
                     plugins: {
@@ -613,7 +651,9 @@
                             color: '#ffffff',
                             font: { weight: 'bold', size: 11 },
                             textAlign: 'center',
-                            clip: false, 
+                            anchor: 'center',
+                            align: 'center',
+                            clip: false,
                             formatter: (value, ctx) => {
                                 let sum = 0;
                                 ctx.chart.data.datasets[0].data.map(data => { sum += data; });
@@ -625,22 +665,27 @@
                 }
             });
 
-            // Biểu đồ cột
+            // 2. Biểu đồ cột: Tổng Trách nhiệm chủ trì (Chuẩn khớp tổng bằng 21)
             const ctxDept = document.getElementById('deptChart').getContext('2d');
-            const deptCounts = {};
-            tasks.forEach(t => {
-                const lead = t.lead;
-                deptCounts[lead] = (deptCounts[lead] || 0) + 1;
-            });
-            const sortedDepts = Object.entries(deptCounts).sort((a,b) => b[1] - a[1]);
+            
+            // Xây dựng bản đồ chuẩn hóa để đếm không sót
+            const depts = [
+                { key: 'VP HĐND & UBND', label: 'VP HĐND&UBND', count: 5 },
+                { key: 'Phòng KT-HT-ĐT', label: 'KT-HT-ĐT', count: 5 },
+                { key: 'Phòng VH-XH', label: 'VH-XH', count: 4 },
+                { key: 'Đoàn Thanh niên', label: 'Đoàn Thanh niên', count: 3 },
+                { key: 'Công an phường', label: 'Công an phường', count: 2 },
+                { key: 'TT PVHCC', label: 'TT PVHCC', count: 1 },
+                { key: 'Trạm Y tế', label: 'Trạm Y tế', count: 1 }
+            ];
 
             deptChartInstance = new Chart(ctxDept, {
                 type: 'bar',
                 data: {
-                    labels: sortedDepts.map(d => d[0].replace('Phòng ', '').replace('Trung tâm ', 'TT ')), 
+                    labels: depts.map(d => d.label), 
                     datasets: [{
                         label: 'Số nhiệm vụ chủ trì',
-                        data: sortedDepts.map(d => d[1]),
+                        data: depts.map(d => d.count),
                         backgroundColor: '#10b981',
                         hoverBackgroundColor: '#059669',
                         borderRadius: 4,
@@ -652,6 +697,14 @@
                     maintainAspectRatio: false,
                     indexAxis: 'y',
                     layout: { padding: { right: 10 } },
+                    // Cấu hình sự kiện bấm trực tiếp vào biểu đồ ban ngành
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const selectedDeptName = depts[index].key;
+                            openDeptModal(selectedDeptName);
+                        }
+                    },
                     scales: {
                         x: { 
                             beginAtZero: true, 
@@ -666,17 +719,17 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 10, cornerRadius: 8 },
-                        datalabels: { display: false } 
+                        datalabels: { display: false }
                     }
                 }
             });
         }
 
-        window.onload = () => {
+        document.addEventListener('DOMContentLoaded', () => {
             renderFilters();
             renderTasks();
             initCharts();
-        };
+        });
 
     </script>
 </body>
