@@ -4,15 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tổng Quan Kế Hoạch CĐS & KHCN - Phường Pleiku 2026</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Chart.js DataLabels Plugin -->
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
-    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
@@ -82,7 +77,6 @@
 
 <body class="min-h-screen flex flex-col">
 
-    <!-- Header -->
     <header class="glass mx-4 md:mx-6 mt-4 md:mt-6 rounded-2xl p-4 md:p-6 z-20 flex flex-col md:flex-row justify-between items-center gap-4">
         <div class="flex items-center gap-4">
             <div class="bg-gradient-to-br from-blue-600 to-cyan-500 text-white p-3 rounded-xl shadow-lg shadow-blue-500/30">
@@ -95,7 +89,6 @@
         </div>
     </header>
 
-    <!-- Dải Banner Kế Hoạch Mới - Cực Kỳ Nổi Bật Dành Cho Lãnh Đạo -->
     <section class="mx-4 md:mx-6 mt-4 p-4 md:p-5 glass rounded-2xl border border-white/60 bg-gradient-to-r from-blue-50/50 to-emerald-50/50 flex flex-col xl:flex-row justify-between items-stretch xl:items-center gap-5 shadow-sm">
         <div class="flex items-center gap-3.5">
             <div class="bg-blue-100 text-blue-700 p-2.5 rounded-xl shadow-sm">
@@ -124,13 +117,10 @@
         </div>
     </section>
 
-    <!-- Main Content Area -->
     <main class="flex-1 w-full px-4 md:px-6 py-4 md:py-6 mx-auto flex flex-col lg:flex-row gap-6">
         
-        <!-- Cột Trái: Bộ lọc & Danh sách Nhiệm vụ (Đặt order-2 trên mobile, lg:order-1 trên desktop) -->
         <div class="w-full lg:w-2/3 flex flex-col gap-6 order-2 lg:order-1">
             
-            <!-- Bộ lọc: Grid thông minh trên mobile/tablet, Flex trên màn hình máy tính lớn -->
             <div class="glass rounded-2xl p-2 md:p-3 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2 z-10" id="filter-container">
             </div>
 
@@ -154,10 +144,8 @@
             </div>
         </div>
 
-        <!-- Cột Phải: Biểu đồ (Đặt order-1 trên mobile để xuất hiện trước, lg:order-2 trên desktop) -->
         <div class="w-full lg:w-1/3 flex flex-col gap-6 lg:sticky lg:top-6 lg:h-max pb-6 order-1 lg:order-2">
             
-            <!-- Widget: Tỷ trọng Trụ cột -->
             <div class="glass rounded-2xl p-6 relative overflow-hidden">
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-400 rounded-full mix-blend-multiply filter blur-2xl opacity-20"></div>
                 
@@ -171,7 +159,6 @@
                 </div>
             </div>
 
-            <!-- Widget: Phân bổ trách nhiệm chủ trì -->
             <div class="glass rounded-2xl p-6 relative overflow-hidden">
                 <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-emerald-400 rounded-full mix-blend-multiply filter blur-2xl opacity-20"></div>
 
@@ -189,7 +176,6 @@
         </div>
     </main>
 
-    <!-- Modal Chi tiết Nhiệm vụ -->
     <div id="taskModal" class="fixed inset-0 z-50 hidden">
         <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal()"></div>
         <div class="absolute inset-0 flex items-center justify-center p-4">
@@ -243,28 +229,24 @@
         </div>
     </div>
 
-    <!-- Modal Chi tiết Kế hoạch (Plan Modal) -->
     <div id="planModal" class="fixed inset-0 z-50 hidden">
         <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closePlanModal()"></div>
         <div class="absolute inset-0 flex items-center justify-center p-4">
             <div class="modal-glass w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[90vh]" id="planModalContent">
                 
                 <div class="px-6 py-5 border-b border-slate-200/60 flex justify-between items-start bg-slate-50" id="planModalHeader">
-                    <!-- Tiêu đề và biểu tượng tải động -->
-                </div>
+                    </div>
                 
                 <div class="p-6 overflow-y-auto flex-1 bg-white/40 space-y-6">
                     <div id="planOverviewCard" class="p-4 rounded-xl border leading-relaxed">
-                        <!-- Tóm tắt mục đích -->
-                    </div>
+                        </div>
                     
                     <div>
                         <h3 class="text-xs uppercase tracking-wider font-bold text-slate-400 mb-3 flex items-center gap-1.5">
                             <i class="ph-bold ph-star"></i> Tinh thần cốt lõi & Chỉ tiêu trọng tâm
                         </h3>
                         <div id="planHighlights" class="grid grid-cols-1 gap-3">
-                            <!-- Các chỉ tiêu được đóng khung thẻ card đẹp mắt -->
-                        </div>
+                            </div>
                     </div>
                 </div>
                 
@@ -313,8 +295,8 @@
             { id: 14, pillar: 'xa-hoi', title: 'Đại sứ số & Gia đình số', target: 'Mỗi gia đình 1 công dân số, mô hình mentor-mentee.', lead: 'Đoàn Thanh niên', coord: 'Tổ CNSCĐ', deadline: 'Thường xuyên', details: `<ul class="list-disc pl-5 space-y-2"><li>Xây dựng mạng lưới "Đại sứ số", mỗi mentor hướng dẫn ít nhất 5 mentee.</li><li>Triển khai "Gia đình số": Mỗi hộ có ít nhất 1 thành viên thành thạo nền tảng dịch vụ số.</li></ul>` },
 
             // --- ĐỔI MỚI SÁNG TẠO (5 Nhiệm vụ) ---
-            { id: 15, pillar: 'doi-moi', title: 'Sáng kiến cơ sở & Mô hình KHCN', target: 'Tối thiểu 10 sáng kiến/năm; Áp dụng ít nhất 01 mô hình.', lead: 'Phòng KT-HT-ĐT', coord: 'Phòng VH-XH', deadline: 'Hằng năm', details: `<ul class="list-disc pl-5 space-y-2"><li>Số lượng sáng kiến cấp cơ sở được công nhận hiệu quả đạt tối thiểu 10 sáng kiến/năm.</li><li>Áp dụng ít nhất 01 mô hình ứng dụng tiến bộ KH-KT hoặc CĐS.</li></ul>` },
-            { id: 16, pillar: 'doi-moi', title: 'Mô hình thí điểm ứng dụng KH-KT', target: 'Áp dụng ít nhất 01 mô hình công nghệ vào thực tiễn.', lead: 'Phòng KT-HT-ĐT', coord: 'Phòng VH-XH', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Lựa chọn, áp dụng ít nhất 01 mô hình ứng dụng tiến bộ khoa học kỹ thuật hoặc chuyển đổi số phù hợp.</li></ul>` },
+            { id: 15, pillar: 'doi-moi', title: 'Sáng kiến cơ sở & Mô hình KHCN', target: 'Tối thiểu 10 sáng kiến/năm; Áp dụng ít nhất 01 mô hình.', lead: 'Phòng VH-XH', coord: 'Phòng KT-HT-ĐT', deadline: 'Hằng năm', details: `<ul class="list-disc pl-5 space-y-2"><li>Số lượng sáng kiến cấp cơ sở được công nhận hiệu quả đạt tối thiểu 10 sáng kiến/năm.</li><li>Áp dụng ít nhất 01 mô hình ứng dụng tiến bộ KH-KT hoặc CĐS.</li></ul>` },
+            { id: 16, pillar: 'doi-moi', title: 'Mô hình thí điểm ứng dụng KH-KT', target: 'Áp dụng ít nhất 01 mô hình công nghệ vào thực tiễn.', lead: 'Phòng VH-XH', coord: 'Phòng KT-HT-ĐT', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Lựa chọn, áp dụng ít nhất 01 mô hình ứng dụng tiến bộ khoa học kỹ thuật hoặc chuyển đổi số phù hợp.</li></ul>` },
             { id: 17, pillar: 'doi-moi', title: 'CLB Sáng tạo trẻ', target: 'Thành lập 01 CLB cấp phường.', lead: 'Đoàn Thanh niên', coord: 'Các trường học', deadline: '2026 - 2027', details: `<ul class="list-disc pl-5 space-y-2"><li>Đoàn Thanh niên chủ trì thành lập Câu lạc bộ sáng tạo trẻ.</li><li>Phát huy vai trò xung kích trong ĐMST và chuyển đổi số tại cộng đồng.</li></ul>` },
             { id: 18, pillar: 'doi-moi', title: 'Điểm hỗ trợ Chuyển đổi số', target: 'Thiết lập điểm hỗ trợ CĐS tại cộng đồng.', lead: 'Đoàn Thanh niên', coord: 'TT PVHCC', deadline: '2026', details: `<ul class="list-disc pl-5 space-y-2"><li>Có tối thiểu 1 điểm hỗ trợ chuyển đổi số tại Trung tâm PVHCC hoặc nhà cộng đồng.</li><li>Bố trí nhân sự hướng dẫn người dân làm TTHC.</li></ul>` },
             { id: 19, pillar: 'doi-moi', title: 'Đăng ký Sở hữu trí tuệ', target: 'Có 1 đơn đăng ký bảo hộ tài sản trí tuệ.', lead: 'Phòng VH-XH', coord: 'Phòng KT-HT-ĐT', deadline: 'Hằng năm', details: `<ul class="list-disc pl-5 space-y-2"><li>Hỗ trợ tổ chức/cá nhân đăng ký bảo hộ quyền sở hữu trí tuệ.</li><li>Hằng năm có 1 đơn đăng ký sáng chế/giải pháp hữu ích có địa chỉ tại phường.</li></ul>` },
@@ -672,9 +654,9 @@
             
             // Xây dựng bản đồ chuẩn hóa để đếm không sót
             const depts = [
+                { key: 'Phòng VH-XH', label: 'VH-XH', count: 6 },
                 { key: 'VP HĐND & UBND', label: 'VP HĐND&UBND', count: 5 },
-                { key: 'Phòng KT-HT-ĐT', label: 'KT-HT-ĐT', count: 5 },
-                { key: 'Phòng VH-XH', label: 'VH-XH', count: 4 },
+                { key: 'Phòng KT-HT-ĐT', label: 'KT-HT-ĐT', count: 3 },
                 { key: 'Đoàn Thanh niên', label: 'Đoàn Thanh niên', count: 3 },
                 { key: 'Công an phường', label: 'Công an phường', count: 2 },
                 { key: 'TT PVHCC', label: 'TT PVHCC', count: 1 },
